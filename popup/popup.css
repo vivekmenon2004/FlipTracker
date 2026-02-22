@@ -1,0 +1,98 @@
+body {
+  font-family: 'Roboto', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  width: 320px;
+  background-color: #f1f3f6;
+  color: #212121;
+}
+
+.container {
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #2874f0;
+  padding-bottom: 12px;
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+}
+
+.header h2 {
+  margin: 0;
+  color: #2874f0;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.desc {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+button {
+  padding: 10px 16px;
+  font-size: 14px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.primary-btn {
+  background-color: #fb641b;
+  color: white;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .2);
+}
+
+.primary-btn:hover {
+  background-color: #f75d10;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, .2);
+}
+
+.secondary-btn {
+  background-color: #fff;
+  color: #2874f0;
+  border: 1px solid #e0e0e0;
+}
+
+.secondary-btn:hover {
+  background-color: #f1f3f6;
+}
+
+.status-msg {
+  margin-top: 16px;
+  font-size: 13px;
+  text-align: center;
+  color: #fb641b;
+  font-weight: 500;
+}
+
+.footer {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+  text-align: center;
+  font-size: 11px;
+  color: #888;
+  font-weight: 500;
+}

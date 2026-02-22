@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipTracker Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="chart.min.js"></script>
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="nav-brand">
+            <img src="../icon48.png" alt="FlipTracker Logo" class="nav-logo">
+            <h1>FlipTracker</h1>
+        </div>
+        <div class="nav-right">
+            <span id="lastSynced">Never Synced</span>
+            <button id="resyncBtn">⟳ Resync Orders</button>
+        </div>
+    </div>
+
+    <div class="dashboard-container">
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="card card-blue">
+                <div class="card-icon">💸</div>
+                <div class="card-body">
+                    <div class="card-label">Total Spent</div>
+                    <div class="card-value" id="totalSpent">₹0</div>
+                </div>
+            </div>
+            <div class="card card-yellow">
+                <div class="card-icon">📦</div>
+                <div class="card-body">
+                    <div class="card-label">Total Orders</div>
+                    <div class="card-value" id="totalOrders">0</div>
+                </div>
+            </div>
+            <div class="card card-green">
+                <div class="card-icon">📊</div>
+                <div class="card-body">
+                    <div class="card-label">Avg Order Value</div>
+                    <div class="card-value" id="avgOrder">₹0</div>
+                </div>
+            </div>
+            <div class="card card-purple">
+                <div class="card-icon">🏆</div>
+                <div class="card-body">
+                    <div class="card-label">Biggest Order</div>
+                    <div class="card-value" id="biggestOrder">₹0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter -->
+        <div class="filter-container">
+            <span class="filter-label">Time Range:</span>
+            <div class="filter-buttons">
+                <button class="filter-btn" data-range="1">1 Month</button>
+                <button class="filter-btn" data-range="6">6 Months</button>
+                <button class="filter-btn" data-range="12">1 Year</button>
+                <button class="filter-btn active" data-range="all">Lifetime</button>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-row">
+            <div class="chart-card chart-wide">
+                <div class="chart-header">
+                    <h3>Monthly Spending</h3>
+                    <span class="chart-sub">Amount spent per month</span>
+                </div>
+                <div class="chart-area">
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+                <div id="noMonthlyData" class="no-data-msg" style="display:none;">No data to display</div>
+            </div>
+            <div class="chart-card chart-narrow">
+                <div class="chart-header">
+                    <h3>Top 5 Orders</h3>
+                    <span class="chart-sub">By order value</span>
+                </div>
+                <div class="chart-area">
+                    <canvas id="topOrdersChart"></canvas>
+                </div>
+                <div id="noTopData" class="no-data-msg" style="display:none;">No data to display</div>
+            </div>
+        </div>
+
+        <!-- Completed Orders -->
+        <div class="orders-section">
+            <div class="section-header">
+                <h3>✅ Completed Orders</h3>
+                <span id="completedCount" class="badge badge-blue">0</span>
+            </div>
+            <div id="ordersList" class="order-list-container">
+                <div class="empty-state">No orders synced yet. Click "Resync Orders" to get started.</div>
+            </div>
+        </div>
+
+        <!-- Cancelled / Returned Orders -->
+        <div class="orders-section">
+            <div class="section-header">
+                <h3>🚫 Cancelled & Returned</h3>
+                <span id="cancelledCount" class="badge badge-red">0</span>
+            </div>
+            <div id="cancelledOrdersList" class="order-list-container">
+                <div class="empty-state">No cancelled orders found.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="dashboard-footer">
+        <p>Created by <strong>Vivek</strong> for Flipkart Users</p>
+    </footer>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>
